@@ -2,45 +2,64 @@ import AnimatedTitle from "./AnimatedTitle";
 import Button from "./Button";
 
 const ImageClipBox = ({ src, clipClass }) => (
-  <div className={clipClass}>
-    <img src={src} />
+  <div className={`${clipClass} relative overflow-hidden rounded-2xl group`}>
+    <img
+      src={src}
+      className="h-full w-full object-cover scale-105 transition-transform duration-700 group-hover:scale-110"
+      alt=""
+    />
+
+    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-white/5 pointer-events-none" />
+    <div className="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.65)] pointer-events-none" />
+    <div className="absolute inset-0 bg-[#E10600]/5 mix-blend-overlay pointer-events-none" />
   </div>
 );
 
 const Contact = () => {
   return (
-    <div id="contact" className="py-20 min-h-96 w-screen px-10 bg-[#0B0F14]">
-      <div className="relative ring-1 ring-[#E10600]/40 rounded-3xl bg-[#0B0F14] py-24 text-[#D9D9D9] sm:overflow-hidden">
-        {/* Left visual stack */}
-        <div className="absolute -left-20 top-0 hidden h-full w-72 overflow-hidden sm:block lg:left-20 lg:w-96">
-          <ImageClipBox
-            src="/img/contact-2.jpg"
-            clipClass="contact-clip-path-1 opacity-90"
-          />
-        </div>
+    <div
+      id="contact"
+      className="py-16 sm:py-20 min-h-dvh w-screen px-4 sm:px-10 bg-[#0B0F14]"
+    >
+      {/* FRAME */}
+      <div className="relative mx-auto max-w-6xl rounded-3xl p-[1px] bg-gradient-to-r from-[#E10600]/60 via-[#1a1a1a] to-[#E10600]/60">
+        <div className="relative rounded-3xl bg-[#0B0F14] py-16 sm:py-24 text-[#D9D9D9] overflow-hidden">
+          {/* BACKGROUND GLOW */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#E1060012,transparent_60%)] pointer-events-none" />
 
-        <div className="absolute -top-40 left-20 w-60 sm:top-1/2 md:left-auto md:right-10 lg:top-20 lg:w-80">
-          <ImageClipBox
-            src="/img/swordman.jpg"
-            clipClass="sword-man-clip-path md:scale-125"
-          />
-        </div>
+          {/* LEFT IMAGE → HIDDEN ON MOBILE */}
+          <div className="absolute hidden md:block -left-10 lg:left-16 top-0 h-full w-48 lg:w-80 opacity-95">
+            <ImageClipBox src="/img/contact-2.jpg" clipClass="h-full" />
+          </div>
 
-        {/* Content */}
-        <div className="flex flex-col items-center text-center">
-          <p className="mb-10 font-general text-[10px] uppercase tracking-widest text-[#9CA3AF]">
-            Pit Lane Communication
-          </p>
+          {/* RIGHT IMAGE → HIDDEN ON MOBILE */}
+          <div className="absolute hidden md:block right-0 lg:right-10 top-10 w-40 sm:w-56 lg:w-72 opacity-95">
+            <ImageClipBox src="/img/swordman.jpg" clipClass="h-full" />
+          </div>
 
-          <AnimatedTitle
-            title="let&#39;s b<b>u</b>ild the <br /> n<b>e</b>w era of <br /> m<b>o</b>torsport p<b>e</b>rform<b>a</b>nce"
-            className="special-font !md:text-[6.2rem] w-full font-zentry !text-5xl !font-black !leading-[.9]"
-          />
+          {/* CONTENT */}
+          <div className="relative z-10 flex flex-col items-center text-center px-4">
+            <p className="mb-6 sm:mb-8 font-general text-[9px] sm:text-[10px] uppercase tracking-widest text-[#9CA3AF]">
+              Pit Lane Communication
+            </p>
 
-          <Button
-            title="enter paddock"
-            containerClass="mt-10 cursor-pointer bg-[#E10600] text-black hover:bg-[#B30500]"
-          />
+            <AnimatedTitle
+              title="let&#39;s b<b>u</b>ild the <br /> n<b>e</b>w era of <br /> m<b>o</b>torsport p<b>e</b>rform<b>a</b>nce"
+              className="special-font w-full font-zentry font-black leading-[.95]
+                         text-[32px] sm:text-5xl md:text-[6.2rem]"
+              containerClass="mix-blend-difference"
+            />
+
+            <p className="mt-6 max-w-sm text-xs sm:text-sm text-[#D9D9D9]/70 leading-relaxed">
+              Enter the paddock communication system. Build performance-driven
+              racing strategy with engineering precision.
+            </p>
+
+            <Button
+              title="enter paddock"
+              containerClass="mt-8 sm:mt-10 px-5 py-3 bg-[#E10600] text-black hover:bg-[#B30500] transition-all"
+            />
+          </div>
         </div>
       </div>
     </div>
